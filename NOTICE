@@ -1,0 +1,27 @@
+NOTICE
+======
+
+This repository is a modified community build ("fork") of artex-arsenal-kit.
+
+Original work
+-------------
+artex-arsenal-kit, Copyright (c) 2026 Joas A Santos & Red Team Leaders,
+licensed under the MIT License (see LICENSE).
+Portions of the skills are adapted from the neurosploit-rs knowledge base,
+also MIT licensed (see THIRD_PARTY_NOTICES.md).
+
+Modifications
+-------------
+Maintained by ropsxninja.
+
+- Skill credit lines changed to "ropsxninja".
+- The C2 adapter framework (c2/), the redirector/tunnel (redirector/), the
+  c2-operations and redirector-operations skills, docs/REDIRECTOR.md and the
+  related MCP presets are NOT distributed in this build.
+- README and docs updated to describe this build.
+
+License compliance
+------------------
+The original copyright and permission notices are retained verbatim in LICENSE
+and THIRD_PARTY_NOTICES.md, as required by the MIT License. Nothing here implies
+endorsement by the original authors or by the ARTEX project.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0-public (ropsxninja)
+
+- Public community build derived from upstream 1.2.0 (commit 4830223).
+- Rebranded skill credit lines to `ropsxninja`; original MIT notices retained in LICENSE and THIRD_PARTY_NOTICES.md.
+- Removed `c2/`, `redirector/`, `docs/REDIRECTOR.md`, the `c2-operations` and `redirector-operations` skills and the related MCP presets (27 skills, 9 MCP presets).
+- Added `NOTICE`; README and docs updated to describe this build.
+
 ## 1.2.0
 
 - Added redirector/tunnel module (`redirector/`): direct HTTP+Streamable-HTTP-MCP agent, C2-style reverse long-poll relay, stdio MCP bridge, scope enforcement, command allowlist, audit JSONL and server-side output filtering for lower latency/fewer tokens.

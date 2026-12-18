@@ -1,7 +1,7 @@
 {
   "name": "artex-arsenal-kit",
   "version": "1.2.0",
-  "description": "Complete upgrade kit for ARTEX: offensive skills, custom tools, MCP presets, C2 adapters, redirector/tunnel, hardening rules, decoy/honeypot detection, stealth/fingerprint removal and a cross-platform installer for Windows, macOS and Linux.",
+  "description": "Public community build of the ARTEX upgrade kit: offensive skills, custom tools, MCP presets, hardening rules, decoy/honeypot detection, stealth/fingerprint removal and a cross-platform installer. Derived from artex-arsenal-kit (MIT). C2 adapters and the redirector are not distributed in this build.",
   "artex_upstream": "https://github.com/BaaRai/ARTEX",
   "license": "MIT",
   "skills": [
@@ -13,7 +13,6 @@
     "ad-recon-enum",
     "ai-redteam",
     "bugbounty-hunter",
-    "c2-operations",
     "cloud-and-infra-security",
     "code-audit-playbooks",
     "container-security-playbooks",
@@ -28,7 +27,6 @@
     "post-exploitation",
     "recon-oneliners",
     "red-team-operations",
-    "redirector-operations",
     "reverse-engineering-playbook",
     "stealth-fingerprint-control",
     "vulnerability-playbooks",
@@ -75,10 +73,7 @@
     "binaryninja-mcp",
     "frida-mcp",
     "burp-mcp",
-    "metasploit-mcp",
-    "c2-adapters",
-    "redirector",
-    "redirector-relay"
+    "metasploit-mcp"
   ],
   "intercept_rules": [
     "[arsenal] Third-party code download from code/exploit hosts",
@@ -100,5 +95,7 @@
     "mainagent",
     "retester"
   ],
-  "default_env_profile": "balanced"
+  "default_env_profile": "balanced",
+  "maintainer": "ropsxninja",
+  "upstream": "https://github.com/JoasASantos/artex-arsenal-kit"
 }

@@ -1,6 +1,8 @@
 # ARTEX Arsenal Kit
 
-**The complete upgrade kit for [ARTEX](https://github.com/BaaRai/ARTEX): battle-tested skills, custom tools, MCP presets, C2 adapters, hardening rules, decoy/honeypot detection, stealth/fingerprint removal and a cross-platform installer for Windows, macOS and Linux.**
+> **Public community build** maintained by **ropsxninja**, derived from [artex-arsenal-kit](https://github.com/JoasASantos/artex-arsenal-kit) (MIT, © Joas A Santos). This build omits the C2 adapters and the redirector; see `NOTICE`.
+
+**The complete upgrade kit for [ARTEX](https://github.com/BaaRai/ARTEX): battle-tested skills, custom tools, MCP presets, hardening rules, decoy/honeypot detection, stealth/fingerprint removal and a cross-platform installer for Windows, macOS and Linux.**
 
 ![ARTEX platform](assets/artex-platform.png)
 
@@ -12,14 +14,12 @@
 
 ARTEX is already a strong autonomous offensive-security platform, but a fresh checkout ships a small default skill set, no custom recon/exploitation tools, no MCP presets beyond the browser, and no stealth baseline. This kit upgrades an existing ARTEX installation without forking or patching the core:
 
-- **29 skills** — web/API pentest, end-to-end pentest, internal network, Active Directory, mobile, cloud/infrastructure, reverse engineering, exploit development, CVE research from fingerprint, web exploitation, post-exploitation, AI red teaming, red-team operations, recon one-liners, C2 operations, redirector operations, code audit, container security, vulnerability playbooks, decoy/honeypot detection and stealth/fingerprint control.
+- **27 skills** — web/API pentest, end-to-end pentest, internal network, Active Directory, mobile, cloud/infrastructure, reverse engineering, exploit development, CVE research from fingerprint, web exploitation, post-exploitation, AI red teaming, red-team operations, recon one-liners, code audit, container security, vulnerability playbooks, decoy/honeypot detection and stealth/fingerprint control.
 - **29 custom tools** — safe Python wrappers around bundled CLI tools plus pure-stdlib HTTP, TLS, JWT, GraphQL, CORS, CVE lookup, tech fingerprint, takeover/AXFR checks, SSTI/XSS/redirect probes, secret scan, S3 exposure check, payload encoding, hash identification and an ArtexPot-style decoy/honeypot detector — all with realistic browser User-Agents and conservative defaults.
-- **12 MCP presets + examples** — neurosploit, rea, IDA Pro, Ghidra, radare2, Binary Ninja, Frida, Burp, Metasploit, C2 adapters and redirector/redirector-relay, plus runner profile and HTTP MCP templates.
+- **9 MCP presets + examples** — neurosploit, rea, IDA Pro, Ghidra, radare2, Binary Ninja, Frida, Burp, Metasploit, plus runner profile and HTTP MCP templates.
 - **6 idempotent hardening rules** — approval/deny tripwires for third-party code, package installation, remote shell piping, ARTEX key/DSN access and ArtexPot-style decoy/honeypot artifact execution.
 - **4 environment profiles** — `balanced`, `stealth`, `lab` and `opsec`, with a fingerprint audit and a `strip-fingerprints` setup command.
-- **C2 adapters** — SliverC2, AdaptixC2, Cobalt Strike and generic HTTP bridges with CLI + MCP server, audit logging and cleanup ledger.
 - **Decoy/honeypot detection** — ArtexPot indicators, generic honeypot/canary patterns, `decoy_detect` tool, skill and OPSEC profile.
-- **Redirector / tunnel** — direct MCP+HTTP execution hop in front of the target or C2-style reverse long-poll tunnel via relay, with server-side output filtering to cut latency and tokens.
 - **Cross-platform installer** — `install.sh` (macOS/Linux), `install.ps1` (Windows) and `scripts/artex_kit.py` (Python 3.9+, stdlib only).
 - **Zero secrets, zero client data** — the validator scans for secret patterns and forbidden organization identifiers before release.
 
@@ -141,8 +141,6 @@ State is recorded in `<artex>/.artex-arsenal-kit.json`; `.env` backups are writt
 - `web-exploitation` — SQLi, NoSQLi, SSTI, XSS, SSRF, upload/LFI/RFI, command injection, deserialization, auth bypass, IDOR/BOLA/BFLA, race, smuggling, GraphQL and takeover chains.
 - `post-exploitation` — local enumeration, privilege escalation, credential/artifact harvesting, lateral movement, persistence review, C2 handoff and cleanup.
 - `recon-oneliners` — curated one-liners and pipelines for subdomain/DNS, HTTP, ports, URLs/JS, fuzzing, TLS, cloud and OSINT.
-- `c2-operations` — Sliver, Adaptix, Cobalt Strike and generic C2 planning, listeners, implants, tasking, OPSEC, adapter/MCP usage and cleanup.
-- `redirector-operations` — direct/reverse redirector deployment, MCP tools, scope/security, token-saving output filters and cleanup.
 
 ### Decoys, honeypots and OPSEC
 
@@ -206,40 +204,11 @@ See [docs/CUSTOM_TOOLS.md](docs/CUSTOM_TOOLS.md) for the JSON schema and how to 
 | `frida-mcp` | stdio | `frida-mcp` |
 | `burp-mcp` | sse | Burp MCP bridge (`http://host.docker.internal:9876/sse`) |
 | `metasploit-mcp` | stdio | `msf-mcp` |
-| `c2-adapters` | stdio | Kit C2 MCP server (`/opt/artex-c2/c2_mcp_server.py`) |
-| `redirector` | http | Direct redirector agent MCP (`http://host.docker.internal:8790/mcp`) |
-| `redirector-relay` | http | Reverse tunnel relay MCP (`http://host.docker.internal:8791/mcp`, `X-Redirector-Target`) |
 
 - `mcps/mcp-profiles.example.json` — runner administrator profiles for task-scoped stdio MCP containers (`ARTEX_MCP_PROFILES_FILE`).
 - `mcps/http-mcp.example.json` — template for HTTP/SSE MCP servers with auth headers.
 
 MCP presets are created **disabled** by default so discovery never fails before the binary/image exists. Enable them in the ARTEX UI after installing the server or runner profile. See [docs/MCP.md](docs/MCP.md).
-
-## C2 adapters (Sliver, Adaptix, Cobalt Strike, generic)
-
-`c2/` ships a dependency-free adapter framework plus an MCP stdio server:
-
-- `c2/c2_adapter.py` — `status`, `sessions`, `listeners`, `execute`, `upload`, `download`, `generate`, `kill` with JSON output and an audit JSONL ledger.
-- `c2/adapters/sliver.py` — Sliver client resource-script adapter.
-- `c2/adapters/adaptix.py` — AdaptixC2 HTTP REST bridge or configurable CLI mode.
-- `c2/adapters/cobaltstrike.py` — Cobalt Strike HTTP bridge or configurable CLI mode.
-- `c2/adapters/generic_http.py` — generic REST bridge for Mythic/Havoc/Metasploit/custom frameworks.
-- `c2/c2_mcp_server.py` — MCP tools `c2_status`, `c2_sessions`, `c2_listeners`, `c2_execute`, `c2_upload`, `c2_download`, `c2_generate`, `c2_kill`.
-- `c2/c2-config.example.json` + `c2/configs/*.example.json` — env-placeholder configs (no hard-coded secrets).
-
-See [c2/README.md](c2/README.md) and the `c2-operations` skill for configuration, OPSEC and cleanup.
-
-## Redirector (execution hop + C2-style reverse tunnel)
-
-`redirector/` adds an execution/traffic hop in front of the target:
-
-- `agent.py` — direct mode HTTP + Streamable HTTP MCP server (`/mcp`, `/v1/exec`, `/v1/http`, `/v1/tcp`, `/v1/dns`) or reverse mode long-poll client.
-- `relay.py` — relay next to ARTEX for reverse mode (`/agent/poll`, `/agent/result`, same `/mcp` + `/v1/*` API).
-- `mcp_bridge.py` — stdio MCP bridge for container profiles.
-- Scope enforcement (`scope_domains`, `scope_cidrs`, `allow_private`), command allowlist, Bearer auth, TLS options, redirect scope checks, audit JSONL.
-- Server-side filtering (`include_regex`, `exclude_regex`, `head_lines`, `tail_lines`, `max_bytes`) returns compact JSON to ARTEX/LLM for lower latency and fewer tokens.
-
-See [redirector/README.md](redirector/README.md) and [docs/REDIRECTOR.md](docs/REDIRECTOR.md).
 
 ## Decoys, honeypots and ArtexPot detection
 
@@ -313,8 +282,6 @@ artex-arsenal-kit/
 ├── scripts/artex_kit.py
 ├── skills/<name>/SKILL.md + references/
 ├── custom-tools/<key>.json
-├── c2/ (adapters, MCP server, configs)
-├── redirector/ (agent, relay, mcp bridge, configs)
 ├── mcps/presets.json + examples
 ├── rules/arsenal-intercept-rules.json
 ├── presets/env/{balanced,stealth,lab,opsec}.env
