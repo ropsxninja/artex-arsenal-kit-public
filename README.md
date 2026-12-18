@@ -1,14 +1,68 @@
-# ARTEX Arsenal Kit
+<p align="center">
+  <img src="assets/logo.svg" width="120" alt="ARTEX Arsenal Kit logo">
+</p>
 
-> **Public community build** maintained by **ropsxninja**, derived from [artex-arsenal-kit](https://github.com/JoasASantos/artex-arsenal-kit) (MIT, © Joas A Santos). This build omits the C2 adapters and the redirector; see `NOTICE`.
+<h1 align="center">ARTEX Arsenal Kit</h1>
 
-**The complete upgrade kit for [ARTEX](https://github.com/BaaRai/ARTEX): battle-tested skills, custom tools, MCP presets, hardening rules, decoy/honeypot detection, stealth/fingerprint removal and a cross-platform installer for Windows, macOS and Linux.**
+<p align="center">
+  <strong>Skills, custom tools, MCP presets and guardrails that turn a fresh ARTEX install into a full pentest workbench.</strong><br>
+  Public community build · maintained by <a href="https://github.com/ropsxninja">ropsxninja</a> · MIT
+</p>
 
-![ARTEX platform](assets/artex-platform.png)
+<p align="center">
+  <img alt="skills" src="https://img.shields.io/badge/skills-27-8b5cf6">
+  <img alt="custom tools" src="https://img.shields.io/badge/custom%20tools-29-22d3ee">
+  <img alt="MCP presets" src="https://img.shields.io/badge/MCP%20presets-9-8b5cf6">
+  <img alt="hardening rules" src="https://img.shields.io/badge/hardening%20rules-6-22d3ee">
+  <img alt="license" src="https://img.shields.io/badge/license-MIT-22d3ee">
+</p>
+
+> **Public community build** maintained by **ropsxninja**, derived from [artex-arsenal-kit](https://github.com/JoasASantos/artex-arsenal-kit) (MIT, © Joas A Santos). This build omits the C2 adapters and the redirector; see [`NOTICE`](NOTICE).
+
+![ARTEX Arsenal Kit](assets/logo-banner.svg)
 
 > **Authorized security testing only.** Every skill, tool and rule in this kit is for authorized engagements, labs and bug bounty scopes. The kit does not grant authorization and does not bypass ARTEX scope, target-gate or approval controls. You are responsible for having written permission before testing any target.
 
 ---
+
+## Overview
+
+ARTEX Arsenal Kit is an add-on pack for [ARTEX](https://github.com/BaaRai/ARTEX), a self-hosted autonomous pentesting platform. It does not fork or patch the core: it drops skills, tool wrappers and policy files into an existing checkout and, optionally, registers them through the ARTEX API.
+
+In practice it gives the platform:
+
+- **Method** — 27 skills that tell the agents how to recon, exploit, chain findings and report, with explicit authorization, evidence and non-destructive rules.
+- **Hands** — 29 custom tools (nmap, nuclei, sqlmap, httpx, subfinder, ffuf, JWT, SSTI, CORS, TLS, secret scan, decoy detection, …) exposed as typed ARTEX tools.
+- **Integrations** — 9 MCP presets for Burp, Metasploit, IDA Pro, Ghidra, radare2, Binary Ninja, Frida, REA and NeuroSploit.
+- **Brakes** — 6 intercept rules that require approval for `curl | sh`, `git clone` and package installs, and deny access to ARTEX keys/DSN, plus 4 environment profiles (`lab`, `balanced`, `opsec`, `stealth`).
+
+Everything is plain files plus Python stdlib. Installation is idempotent and reversible.
+
+## Install
+
+Requirements: an ARTEX checkout and Python 3.9+. Docker is optional — the kit only needs filesystem access, plus the ARTEX HTTP API for the full sync.
+
+```bash
+# 1. get the kit
+git clone https://github.com/ropsxninja/artex-arsenal-kit-public.git
+cd artex-arsenal-kit-public
+
+# 2. validate the tree
+python3 scripts/artex_kit.py validate
+
+# 3. install skills and the env profile (works offline)
+./install.sh --artex-dir /path/to/ARTEX --profile lab
+```
+
+For the full install — custom tools, MCP presets, intercept rules and skill visibility — start ARTEX and pass an operator JWT:
+
+```bash
+export ARTEX_URL=http://127.0.0.1:8787
+export ARTEX_TOKEN='<operator-jwt>'   # from POST /api/auth/login or the browser session
+./install.sh --artex-dir /path/to/ARTEX --profile lab
+```
+
+Restart ARTEX to reload skills and `.env`. Windows, profiles, troubleshooting and uninstall: [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Why this kit
 
@@ -43,12 +97,12 @@ Skills and `.env` work offline. Custom tools, MCP presets, rules and visibility 
 - Optional: ARTEX operator JWT for API sync (`ARTEX_TOKEN`), e.g. from `/api/auth/login` or the browser session.
 - Optional: Docker for the ARTEX stack itself; the kit does not require Docker to install skills/env.
 
-## Quick start
+## Quick start (detailed)
 
 ### macOS / Linux
 
 ```bash
-git clone https://github.com/JoasASantos/artex-arsenal-kit.git
+git clone https://github.com/ropsxninja/artex-arsenal-kit-public.git
 cd artex-arsenal-kit
 
 # Skills + env only (offline):
@@ -63,7 +117,7 @@ export ARTEX_TOKEN='<operator-jwt>'
 ### Windows (PowerShell)
 
 ```powershell
-git clone https://github.com/JoasASantos/artex-arsenal-kit.git
+git clone https://github.com/ropsxninja/artex-arsenal-kit-public.git
 cd artex-arsenal-kit
 
 # Skills + env only (offline):

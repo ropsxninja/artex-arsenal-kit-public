@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ARTEX Arsenal Kit">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f1e"/>
+      <stop offset="1" stop-color="#161b36"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="8" y="8" width="496" height="496" rx="104" fill="none" stroke="#2a3152" stroke-width="2"/>
+
+  <!-- shield -->
+  <path d="M256 62 L394 134 V278 C394 360 332 422 256 450 C180 422 118 360 118 278 V134 Z"
+        fill="none" stroke="url(#accent)" stroke-width="14" stroke-linejoin="round"
+        opacity="0.95" filter="url(#glow)"/>
+
+  <!-- stylized A -->
+  <path d="M186 336 L256 176 L326 336" fill="none" stroke="url(#accent)"
+        stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M212 288 H300" stroke="#22d3ee" stroke-width="18" stroke-linecap="round"/>
+
+  <!-- terminal prompt >_ -->
+  <path d="M196 372 L222 394 L196 416" fill="none" stroke="#8b5cf6"
+        stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="236" y="406" width="54" height="11" rx="5.5" fill="#22d3ee"/>
+</svg>
