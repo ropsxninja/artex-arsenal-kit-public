@@ -64,6 +64,12 @@ export ARTEX_TOKEN='<operator-jwt>'   # from POST /api/auth/login or the browser
 
 Restart ARTEX to reload skills and `.env`. Windows, profiles, troubleshooting and uninstall: [docs/INSTALL.md](docs/INSTALL.md).
 
+## Documentation
+
+- **[Technical manual (PDF)](docs/ARTEX-Arsenal-Kit-Manual-v1.1-en.pdf)** — installation, configuration, operation and maintenance, ARTEX v0.7.2 + public build v1.3.1-public (25 pages). Entry point and section index: [docs/GUIDE.md](docs/GUIDE.md).
+- [Installation guide](docs/INSTALL.md) — Windows, macOS, Linux, profiles, troubleshooting and uninstall.
+- [Skills](docs/SKILLS.md) · [Custom tools](docs/CUSTOM_TOOLS.md) · [MCP presets](docs/MCP.md) · [Architecture](docs/ARCHITECTURE.md) · [Best practices](docs/BEST_PRACTICES.md) · [Stealth](docs/STEALTH.md) · [OPSEC and decoys](docs/OPSEC-DECOYS.md)
+
 ## Why this kit
 
 ARTEX is already a strong autonomous offensive-security platform, but a fresh checkout ships a small default skill set, no custom recon/exploitation tools, no MCP presets beyond the browser, and no stealth baseline. This kit upgrades an existing ARTEX installation without forking or patching the core:
